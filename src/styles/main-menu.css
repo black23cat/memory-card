@@ -36,7 +36,23 @@ button:focus {
   text-decoration: underline;
   cursor: pointer;
 }
-main .main-menu {
+
+main .main-menu,
+main .game-over {
   margin: 150px auto;
   max-width: 600px;
+}
+
+.game-over {
+  background-color: var(--clr-header-bg);
+  text-align: center;
+  border-radius: var(--space-xs);
+  border: 2px solid rgb(0, 0, 0);
+  padding-top: var(--space-s);
+  padding-bottom: var(--space-l);
+}
+
+.game-over p {
+  padding-top: var(--space-s);
+  font-size: var(--font-size-3xl);
 }
