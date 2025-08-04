@@ -4,21 +4,21 @@ export function MainMenu({ handleClick }) {
       <button
         className="difficulty-btn"
         value="easy"
-        onClick={e => handleClick(e.target.value)}
+        onClick={(e) => handleClick(e.target.value)}
       >
         Easy (6 Cards)
       </button>
       <button
         className="difficulty-btn"
         value="medium"
-        onClick={e => handleClick(e.target.value)}
+        onClick={(e) => handleClick(e.target.value)}
       >
         Medium (10 Cards)
       </button>
       <button
         className="difficulty-btn"
         value="hard"
-        onClick={e => handleClick(e.target.value)}
+        onClick={(e) => handleClick(e.target.value)}
       >
         Hard (16 Cards)
       </button>

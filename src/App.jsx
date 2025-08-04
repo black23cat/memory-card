@@ -36,8 +36,9 @@ export default function App() {
     setDifficulty(value);
   }
 
-  function handleCardClick(id) {
+  function handleCardClick(e, id) {
     let gameOverStatus;
+    e.currentTarget.blur();
     const newData = cardData.map((data) => {
       if (data.id === id && data.clickCount === 1) {
         gameOverStatus = true;
@@ -61,7 +62,7 @@ export default function App() {
   function handleCardKeyPress(e, id) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      handleCardClick(id);
+      handleCardClick(e, id);
     }
   }
 
@@ -77,14 +78,24 @@ export default function App() {
     }
   }
 
-  function resetGame() {
+  function resetCardClickCount() {
     const newCardData = cardData.map((data) => {
       return { ...data, clickCount: 0 };
     });
     setCardData(newCardData);
+  }
+
+  function resetGame() {
+    resetCardClickCount();
     setDifficulty('');
     setCurrentScore(0);
     setGameOver(false);
+  }
+
+  function restartGame() {
+    resetCardClickCount();
+    setGameOver(false);
+    setCurrentScore(0);
   }
 
   let cardCount;
@@ -100,33 +111,37 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>Memory Card Game</h1>
-        <p>Score : {currentScore}</p>
-        <p>Best Score : {highScore} </p>
+        <h1>Rick And Morty Memory Game</h1>
+        <div className="score-wrapper">
+          <p>Score : {currentScore}</p>
+          <p>Best Score : {highScore} </p>
+        </div>
       </header>
-
-      {gameOver && (
-        <>
-          <p>Game Over</p>
-          {backToMenuBtn}
-        </>
-      )}
-      {difficulty === '' && !gameOver && (
-        <>
-          <p>Difficulty : </p>
-          <MainMenu handleClick={handleMenuButton} />
-        </>
-      )}
-      {difficulty !== '' && !gameOver && (
-        <>
-          {backToMenuBtn}
-          <CardWrapper
-            cardData={shuffle(cardData).slice(0, cardCount)}
-            cardOnClick={handleCardClick}
-            cardOnKeyDown={handleCardKeyPress}
-          />
-        </>
-      )}
+      <main>
+        {gameOver && (
+          <div className="game-over">
+            <p>Game Over</p>
+            {backToMenuBtn}
+            <button onClick={restartGame}>Restart Game</button>
+          </div>
+        )}
+        {difficulty === '' && !gameOver && (
+          <div className="main-menu">
+            <h2>Difficulty : </h2>
+            <MainMenu handleClick={handleMenuButton} />
+          </div>
+        )}
+        {difficulty !== '' && !gameOver && (
+          <>
+            {backToMenuBtn}
+            <CardWrapper
+              cardData={shuffle(cardData).slice(0, cardCount)}
+              cardOnClick={handleCardClick}
+              cardOnKeyDown={handleCardKeyPress}
+            />
+          </>
+        )}
+      </main>
     </>
   );
 }

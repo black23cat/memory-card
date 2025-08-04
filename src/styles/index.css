@@ -1,0 +1,85 @@
+@font-face {
+  font-family: 'smooth-cheese';
+  src: url('../fonts/smooth-cheese/smooth_cheese-webfont.woff2') format('woff2'),
+    url('../fonts/smooth-cheese/smooth_cheese-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --clr-primary: #ffffff;
+  --clr-header-bg: #000000b6;
+  --clr-text: var(--clr-primary);
+  --font-family-base: 'smooth-cheese', 'sans-serif';
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.3rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2.2rem;
+  --font-size-4xl: 3rem;
+  --line-height-base: 1.5;
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 3.8rem;
+  --space-3xl: 5rem;
+  --card-clr: #7cbc6c;
+  --card-bdr-clr: #357f22;
+}
+
+html {
+  background-image: url(../images/rick-and-morty-bg.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  /* background-color: var(--btn-clr-primary); */
+}
+
+body {
+  font-family: var(--font-family-base);
+  color: white;
+  font-size: var(--font-size-xl);
+}
+
+header {
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  background-color: var(--clr-header-bg);
+  text-align: center;
+  /* font-size: var(--font-size-xl); */
+}
+
+h1,
+h2 {
+  font-weight: 500;
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+}
+p,
+button {
+  letter-spacing: 0.1rem;
+}
+
+@media only screen and (min-width: 600px) {
+  header {
+    display: flex;
+    flex-direction: row;
+    height: 100px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-l);
+    text-align: left;
+  }
+}
